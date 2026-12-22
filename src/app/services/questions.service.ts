@@ -5,21 +5,19 @@ import { Questions } from '../models/Questions.types';
 import { Observable } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
-
 export class QuestionsService {
-
-  private url : string = "https://opentdb.com/api.php?amount=10"
+  private url: string = 'https://opentdb.com/api.php?amount=10&difficulty=easy';
 
   // https://opentdb.com/api.php?amount=10&type=boolean
 
-  constructor(private HTTP: HttpClient) { }
+  constructor(private HTTP: HttpClient) {}
 
   /**
    * getQuestions
   :   */
-  public getQuestions() : Observable<Questions> {
+  public getQuestions(): Observable<Questions> {
     return this.HTTP.get<Questions>(this.url);
   }
 }
