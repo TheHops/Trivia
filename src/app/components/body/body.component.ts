@@ -184,7 +184,9 @@ claseLista :  string = "animate__animated animate__fadeIn";
   // Getter que devuelve la pregunta actual
   get preguntaActual ()
   {
-      return this.dataQuestions.results[this.indiceActual] ?? "";
+    let pregunta = this.dataQuestions.results[this.indiceActual] ?? null;
+    
+    return pregunta ?? "";
   }
 }
 
